@@ -4,21 +4,31 @@
 <header id="hd"></header>
 <main><div class="tot"><div>Total <b id="tp"></b> sur <b id="tt"></b></div><div>Jeux full peints <b id="fp"></b> sur <b id="ft"></b></div></div>
 <div class="pills" id="tiles"></div>
-<div class="draw"><div class="card" id="cf"><label><input type="checkbox" id="lf"> 🔒 Verrouiller</label><div id="of" class="muted">Aucun tirage</div><button id="bf">Tirer une figurine</button></div>
-<div class="card" id="cp"><label><input type="checkbox" id="lp"> 🔒 Verrouiller</label><div id="op" class="muted">Aucun tirage</div><button id="bp">Tirer une palette</button></div></div></main>
+<div class="go"><button id="bd" class="big">🎲 Tirer au sort</button><div id="pool"></div></div>
+<div class="draw" id="draw" hidden>
+<div class="card" id="cf"><button class="lock" id="lf" title="Verrouiller"></button><div id="of"></div></div>
+<div class="card" id="cp"><button class="lock" id="lp" title="Verrouiller"></button><div id="op"></div></div></div></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="app.js"></script>
 <script>start(async()=>{
 const [games,figs,pals]=await Promise.all([sb.from("games").select("*").order("sort").then(r=>r.data),
  fetchAll(()=>sb.from("figurines").select("id,name,image_path,is_multiple,painted,boxes(name,game_id)")),sb.from("palettes").select("image_path").then(r=>r.data)]);
-const sel=new Set(store.get("sel",[])),$=id=>document.getElementById(id);let nomulti=store.get("nomulti",false);
+const $=id=>document.getElementById(id),sel=new Set(store.get("sel",[]));let nomulti=store.get("nomulti",false);
 const st={};games.forEach(g=>st[g.id]={t:0,p:0});figs.forEach(f=>{const s=st[f.boxes.game_id];s.t++;if(f.painted)s.p++});
+const isFull=g=>st[g.id].t>0&&st[g.id].p==st[g.id].t;games.filter(isFull).forEach(g=>sel.delete(g.id));
 const all=Object.values(st),full=games.filter(g=>g.counts_in_full);
 $("tp").textContent=all.reduce((a,s)=>a+s.p,0);$("tt").textContent=all.reduce((a,s)=>a+s.t,0);
-$("fp").textContent=full.filter(g=>st[g.id].t&&st[g.id].p==st[g.id].t).length;$("ft").textContent=full.length;
-const render=()=>{$("tiles").innerHTML=`<button class="pill ${nomulti?"":"on"}" data-m>Inclure multiples</button>`+games.map(g=>{const s=st[g.id],full=s.t&&s.p==s.t;return `<button class="pill ${sel.has(g.id)?"on":""} ${full?"full":""}" style="--c:${g.color}" data-g="${g.id}">${full?"✦ ":""}${g.name} ${s.p}/${s.t}</button>`}).join("")};render();
-$("tiles").onclick=e=>{const b=e.target.closest(".pill");if(!b)return;if("m" in b.dataset){nomulti=!nomulti;store.set("nomulti",nomulti)}else{const id=+b.dataset.g;sel.has(id)?sel.delete(id):sel.add(id);store.set("sel",[...sel])}render()};
-const pick=a=>a[Math.floor(Math.random()*a.length)];
-$("bf").onclick=async()=>{if($("lf").checked)return;const pool=figs.filter(f=>!f.painted&&sel.has(f.boxes.game_id)&&!(nomulti&&f.is_multiple));
- if(!pool.length){$("of").textContent="Aucune figurine dans le pool";return}const f=pick(pool),u=await imgUrl(f.image_path),g=games.find(x=>x.id==f.boxes.game_id);
- $("of").innerHTML=`${u?`<img src="${u}">`:""}<h3>${f.name}</h3><div>${g.name} — ${f.boxes.name}</div><div class="muted">${pool.length} figurines dans la rotation</div>`};
-$("bp").onclick=async()=>{if($("lp").checked)return;const p=pick(pals),u=await imgUrl(p.image_path);$("op").innerHTML=`<img src="${u}">`}})</script></body></html>
+$("fp").textContent=full.filter(isFull).length;$("ft").textContent=full.length;
+const pool=()=>figs.filter(f=>!f.painted&&sel.has(f.boxes.game_id)&&!(nomulti&&f.is_multiple));
+const stat=()=>{const n=pool().length;$("pool").innerHTML=n?`${n} figurine${n>1?"s":""} dans la rotation`:'<span class="warn">Attention, pas de figurines dans la rotation</span>'};
+const render=()=>{$("tiles").innerHTML=`<button class="pill ${nomulti?"":"on"}" data-m>Inclure multiples</button>`+games.map(g=>{const f=isFull(g);return `<button class="pill ${sel.has(g.id)?"on":""} ${f?"full":""}" style="--c:${g.color}" data-g="${g.id}">${f?"✦ ":""}${g.name} ${st[g.id].p}/${st[g.id].t}</button>`}).join("");stat()};render();
+$("tiles").onclick=e=>{const b=e.target.closest(".pill");if(!b||b.classList.contains("full"))return;
+ if("m" in b.dataset){nomulti=!nomulti;store.set("nomulti",nomulti)}else{const id=+b.dataset.g;sel.has(id)?sel.delete(id):sel.add(id);store.set("sel",[...sel])}render()};
+const lock={f:false,p:false},cur={},pick=a=>a[Math.floor(Math.random()*a.length)];
+["f","p"].forEach(k=>{const b=$("l"+k);b.style.backgroundImage="url(img/unlocked.png)";
+ b.onclick=()=>{lock[k]=!lock[k];b.style.backgroundImage=`url(img/${lock[k]?"close":"open"}.gif?${Date.now()})`;b.title=lock[k]?"Déverrouiller":"Verrouiller"}});
+$("bd").onclick=async()=>{const p=pool();
+ if(!lock.f&&p.length){const f=pick(p);cur.f={f,u:await imgUrl(f.image_path),g:games.find(x=>x.id==f.boxes.game_id)}}
+ if(!lock.p){const q=pick(pals);cur.p=await imgUrl(q.image_path)}
+ $("draw").hidden=false;$("cf").hidden=!cur.f;
+ if(cur.f&&!lock.f)$("of").innerHTML=`${cur.f.u?`<img src="${cur.f.u}">`:""}<h3>${cur.f.f.name}</h3><div class="muted">${cur.f.g.name} — ${cur.f.f.boxes.name}</div>`;
+ if(!lock.p)$("op").innerHTML=`<img src="${cur.p}">`}})</script></body></html>
