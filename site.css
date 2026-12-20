@@ -26,3 +26,9 @@ header nav{display:flex;gap:.5rem;align-items:center}
 .pill.full::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-100%);animation:shine 3.2s infinite}
 @keyframes shine{to{transform:translateX(100%)}}@keyframes glow{50%{box-shadow:0 0 22px var(--c)}}
 body.game h1,body.game .box h2,body.game .tot b{color:var(--accent)}body.game .box.done h2{color:var(--accent-sec)}body.game .box.done h2::after{content:" ✓"}
+.go{text-align:center;margin-top:1.2rem}#pool{min-height:1.6rem;color:var(--text-muted)}.warn{color:#e5534b;font-weight:600}
+.big{margin:0 auto .5rem;padding:.9rem 2.6rem;font-size:1.25rem;font-weight:700;border:0;border-radius:999px;color:var(--bg-page);background:linear-gradient(135deg,var(--accent),var(--accent-sec));box-shadow:0 6px 18px color-mix(in srgb,var(--accent) 40%,transparent);transition:.15s}
+.big:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 10px 26px color-mix(in srgb,var(--accent) 50%,transparent)}.big:active{transform:translateY(1px) scale(.99)}
+.card{text-align:center}.lock{display:block;margin:0 auto .6rem;width:54px;height:81px;padding:0;border:0;background:transparent center/contain no-repeat;image-rendering:pixelated;cursor:pointer}
+.pill.full{cursor:default}
+.draw[hidden],.card[hidden]{display:none}
