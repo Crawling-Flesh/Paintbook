@@ -1,4 +1,4 @@
-const SUPABASE_URL="https://VOTRE-PROJET.supabase.co", SUPABASE_ANON_KEY="VOTRE_CLE_ANON";
+const SUPABASE_URL="https://vjeomepcepthulzygqfv.supabase.co", SUPABASE_ANON_KEY="sb_publishable_S4vsT5GGEpSruRtAWonfAg_w99ezvvG";
 const sb=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{db:{schema:"figurines"}});
 const THEMES={"theme-everforest":"Everforest","theme-rosepine":"Rosé Pine","theme-rosepine-moon":"Rosé Pine Moon","theme-dracula":"Dracula","theme-nord":"Nord","theme-catppuccin-mocha":"Catppuccin Mocha","theme-gruvbox-dark":"Gruvbox Dark","theme-onedark":"One Dark","theme-tokyonight":"Tokyo Night","theme-kanagawa-dragon":"Kanagawa Dragon","theme-forest-night":"Forest Night","theme-monokai-pro":"Monokai Pro","theme-synthwave84":"Synthwave '84","theme-ayu-mirage":"Ayu Mirage","theme-tropical":"Tropical","theme-midnight-pastel":"Midnight Pastel"};
 function applyTheme(t){const c=document.body.classList;[...c].filter(x=>x.startsWith("theme-")).forEach(x=>c.remove(x));c.add(t);localStorage.setItem("figs-theme",t)}
