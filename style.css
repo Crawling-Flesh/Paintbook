@@ -1,0 +1,931 @@
+/* ============================================================
+   PALETTES OFFICIELLES (VARIABLES CSS)
+   ============================================================ */
+
+/* 1. Rosé Pine (Main) */
+:root, body.theme-rosepine {
+    --bg-page:       #191724;
+    --bg-card:       #1f1d2e;
+    --bg-card-alt:   #26233a;
+    --border:        #403d52;
+    --text-main:     #e0def4;
+    --text-muted:    #6e6a86;
+    --text-subtle:   #908caa;
+    --accent:        #ebbcba; /* Rose */
+    --accent-alt:    #c4a7e7; /* Iris */
+    --accent-sec:    #9ccfd8; /* Foam */
+    --alert:         #eb6f92; /* Love */
+    --code-bg:       #13111b;
+}
+
+/* 2. Rosé Pine Moon (Variante adoucie) */
+body.theme-rosepine-moon {
+    --bg-page:       #232136;
+    --bg-card:       #2a273f;
+    --bg-card-alt:   #393552;
+    --border:        #44415a;
+    --text-main:     #e0def4;
+    --text-muted:    #6e6a86;
+    --text-subtle:   #908caa;
+    --accent:        #ea9a97;
+    --accent-alt:    #c4a7e7;
+    --accent-sec:    #9ccfd8;
+    --alert:         #eb6f92;
+    --code-bg:       #1e1c2e;
+}
+
+/* 3. Dracula */
+body.theme-dracula {
+    --bg-page:       #282a36;
+    --bg-card:       #343746;
+    --bg-card-alt:   #44475a;
+    --border:        #6272a4;
+    --text-main:     #f8f8f2;
+    --text-muted:    #6272a4;
+    --text-subtle:   #8be9fd;
+    --accent:        #bd93f9; /* Purple */
+    --accent-alt:    #ff79c6; /* Pink */
+    --accent-sec:    #50fa7b; /* Green */
+    --alert:         #ff5555; /* Red */
+    --code-bg:       #1e1f29;
+}
+
+/* 4. Nord */
+body.theme-nord {
+    --bg-page:       #2e3440; /* polar-0 */
+    --bg-card:       #3b4252; /* polar-1 */
+    --bg-card-alt:   #434c5e; /* polar-2 */
+    --border:        #4c566a; /* polar-3 */
+    --text-main:     #eceff4; /* snow-2 */
+    --text-muted:    #7b88a1;
+    --text-subtle:   #d8dee9; /* snow-0 */
+    --accent:        #88c0d0; /* frost-1 */
+    --accent-alt:    #81a1c1; /* frost-2 */
+    --accent-sec:    #a3be8c; /* aurora green */
+    --alert:         #bf616a; /* aurora red */
+    --code-bg:       #242933;
+}
+
+/* 5. Catppuccin Mocha */
+body.theme-catppuccin-mocha {
+    --bg-page:       #1e1e2e; /* Crust/Base */
+    --bg-card:       #181825; /* Mantle */
+    --bg-card-alt:   #313244; /* Surface0 */
+    --border:        #45475a; /* Surface1 */
+    --text-main:     #cdd6f4; /* Text */
+    --text-muted:    #6c7086; /* Overlay0 */
+    --text-subtle:   #a6adc8; /* Subtext0 */
+    --accent:        #cba6f7; /* Mauve */
+    --accent-alt:    #f5c2e7; /* Pink */
+    --accent-sec:    #89dceb; /* Sky */
+    --alert:         #f38ba8; /* Red */
+    --code-bg:       #11111b; /* Crust */
+}
+
+/* 6. Gruvbox Dark (Medium) */
+body.theme-gruvbox-dark {
+    --bg-page:       #282828; /* bg0 */
+    --bg-card:       #1d2021; /* bg0_h */
+    --bg-card-alt:   #3c3836; /* bg1 */
+    --border:        #504945; /* bg2 */
+    --text-main:     #ebdbb2; /* fg */
+    --text-muted:    #928374; /* gray */
+    --text-subtle:   #d5c4a1; /* fg2 */
+    --accent:        #fabd2f; /* yellow */
+    --accent-alt:    #fe8019; /* orange */
+    --accent-sec:    #b8bb26; /* green */
+    --alert:         #fb4934; /* red */
+    --code-bg:       #141617;
+}
+
+/* 7. One Dark Pro */
+body.theme-onedark {
+    --bg-page:       #282c34;
+    --bg-card:       #21252b;
+    --bg-card-alt:   #2c313a;
+    --border:        #3e4451;
+    --text-main:     #abb2bf;
+    --text-muted:    #5c6370;
+    --text-subtle:   #828997;
+    --accent:        #61afef; /* Blue */
+    --accent-alt:    #c678dd; /* Purple */
+    --accent-sec:    #98c379; /* Green */
+    --alert:         #e06c75; /* Red */
+    --code-bg:       #1e2227;
+}
+
+/* 8. Tokyo Night */
+body.theme-tokyonight {
+    --bg-page:       #1a1b26;
+    --bg-card:       #16161e;
+    --bg-card-alt:   #24283b;
+    --border:        #414868;
+    --text-main:     #c0caf5;
+    --text-muted:    #565f89;
+    --text-subtle:   #a9b1d6;
+    --accent:        #7aa2f7; /* Blue */
+    --accent-alt:    #bb9af7; /* Magenta */
+    --accent-sec:    #7dcfff; /* Cyan */
+    --alert:         #f7768e; /* Red */
+    --code-bg:       #13141c;
+}
+
+/* 9. Everforest Dark (Medium) */
+body.theme-everforest {
+    --bg-page:       #2d353b; /* bg0 */
+    --bg-card:       #232a2e; /* bg_dim */
+    --bg-card-alt:   #343f44; /* bg1 */
+    --border:        #475258; /* bg3 */
+    --text-main:     #d3c6aa; /* fg */
+    --text-muted:    #7a8478; /* grey0 */
+    --text-subtle:   #9da9a0; /* grey1 */
+    --accent:        #a7c080; /* Green */
+    --accent-alt:    #d699b6; /* Purple */
+    --accent-sec:    #7fbbb3; /* Blue */
+    --alert:         #e67e80; /* Red */
+    --code-bg:       #1e2326;
+}
+
+/* 10. Kanagawa Dragon (Variante sombre dense) */
+body.theme-kanagawa-dragon {
+    --bg-page:       #181616; /* dragonBlack0 */
+    --bg-card:       #12120f; /* dragonBlack1 */
+    --bg-card-alt:   #282727; /* dragonBlack3 */
+    --border:        #393836; /* dragonBlack5 */
+    --text-main:     #c5c9c5; /* dragonWhite */
+    --text-muted:    #625e5a; /* dragonGray */
+    --text-subtle:   #a6a69c; /* dragonAsh */
+    --accent:        #8ba4b0; /* dragonBlue */
+    --accent-alt:    #b6927b; /* dragonOrange */
+    --accent-sec:    #87a987; /* dragonGreen */
+    --alert:         #c4746e; /* dragonRed */
+    --code-bg:       #0d0c0c;
+}
+
+/* 11. Forest Night (Sainbr Forest) */
+body.theme-forest-night {
+    --bg-page:       #1e2022;
+    --bg-card:       #26292c;
+    --bg-card-alt:   #303438;
+    --border:        #40464c;
+    --text-main:     #d9e0ee;
+    --text-muted:    #6c757d;
+    --text-subtle:   #a0a8b0;
+    --accent:        #85b596; /* Minty Forest */
+    --accent-alt:    #e0af68; /* Autumn Gold */
+    --accent-sec:    #56b6c2; /* Soft Teal */
+    --alert:         #e06c75;
+    --code-bg:       #17191a;
+}
+
+/* 12. Monokai Pro */
+body.theme-monokai-pro {
+    --bg-page:       #2d2a2e;
+    --bg-card:       #221f22;
+    --bg-card-alt:   #403e41;
+    --border:        #5b595c;
+    --text-main:     #fcfcfa;
+    --text-muted:    #727072;
+    --text-subtle:   #939293;
+    --accent:        #ffd866; /* Yellow */
+    --accent-alt:    #ab9df2; /* Purple */
+    --accent-sec:    #a9dc76; /* Green */
+    --alert:         #ff6188; /* Red */
+    --code-bg:       #19181a;
+}
+
+/* 13. Synthwave '84 */
+body.theme-synthwave84 {
+    --bg-page:       #262335;
+    --bg-card:       #241b2f;
+    --bg-card-alt:   #34294f;
+    --border:        #463465;
+    --text-main:     #fede5d;
+    --text-muted:    #848bbd;
+    --text-subtle:   #b6b1b1;
+    --accent:        #ff7edb; /* Pink Glow */
+    --accent-alt:    #fe4450; /* Rad Red */
+    --accent-sec:    #36f9f6; /* Cyan */
+    --alert:         #fe4450;
+    --code-bg:       #1a1528;
+}
+
+/* 14. Ayu Mirage */
+body.theme-ayu-mirage {
+    --bg-page:       #1f2430;
+    --bg-card:       #171b24;
+    --bg-card-alt:   #242936;
+    --border:        #333846;
+    --text-main:     #cbccc6;
+    --text-muted:    #5c6773;
+    --text-subtle:   #707a8c;
+    --accent:        #ffcc66; /* Gold */
+    --accent-alt:    #d4bfff; /* Purple */
+    --accent-sec:    #73d0ff; /* Blue */
+    --alert:         #f28779; /* Coral */
+    --code-bg:       #131721;
+}
+
+/* 15. Tropical */
+body.theme-tropical {
+    --bg-page:       #001e25;
+    --bg-card:       #002b36;
+    --bg-card-alt:   #55978638;
+    --border:        #FE957E;
+    --text-main:     #7CDEC6;
+    --text-muted:    #9fe0d0;
+    --text-subtle:   #559787;
+    --accent:        #FB824A; /* Gold */
+    --accent-alt:    #FAD97C; /* Purple */
+    --accent-sec:    #7DCC75; /* Blue */
+    --alert:         #fe7e7e; /* Coral */
+    --code-bg:       #131721;
+}
+
+/* 16. Velvet Lust (Sexy / Boudoir) */
+body.theme-velvet-lust {
+    --bg-page:       #170a0e;
+    --bg-card:       #211116;
+    --bg-card-alt:   #301720;
+    --border:        #4f2434;
+    --text-main:     #f4dce1;
+    --text-muted:    #a87d8a;
+    --text-subtle:   #d1a3b1;
+    --accent:        #ff2a5f; /* Hot Pink/Red */
+    --accent-alt:    #b68cff; /* Soft Purple */
+    --accent-sec:    #ff8a8a; /* Soft Coral */
+    --alert:         #ff1e38;
+    --code-bg:       #110609;
+}
+
+/* 17. Neon Vice (Cyber/Spicy) */
+body.theme-neon-vice {
+    --bg-page:       #0d0814;
+    --bg-card:       #150d21;
+    --bg-card-alt:   #25153b;
+    --border:        #48227d;
+    --text-main:     #e2d5f8;
+    --text-muted:    #826c9e;
+    --text-subtle:   #b4a0d1;
+    --accent:        #f000ff; /* Neon Magenta */
+    --accent-alt:    #7000ff; /* Deep Violet */
+    --accent-sec:    #00f0ff; /* Cyan */
+    --alert:         #ff0055;
+    --code-bg:       #08040d;
+}
+
+/* 18. Midnight Pastel (Doux & Sombre) */
+body.theme-midnight-pastel {
+    --bg-page:       #1a1a24;
+    --bg-card:       #21212e;
+    --bg-card-alt:   #2a2a38;
+    --border:        #3b3b4f;
+    --text-main:     #d7d7eb;
+    --text-muted:    #7e7e96;
+    --text-subtle:   #a3a3bd;
+    --accent:        #f5c2e7; /* Pastel Pink */
+    --accent-alt:    #bba8fd; /* Pastel Purple */
+    --accent-sec:    #a6e3a1; /* Pastel Mint */
+    --alert:         #f38ba8;
+    --code-bg:       #14141c;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+
+
+/* ============================================================
+   FEUILLES DE RAPPORTS (jour**.html)
+   ============================================================ */
+body {
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    line-height: 1.6;
+    font-size: 10.5pt;
+    padding: 25px;
+    transition: background-color 0.15s, color 0.15s;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    background: var(--bg-card);
+    padding: 35px 40px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.header {
+    background: linear-gradient(135deg, var(--bg-card-alt) 0%, var(--bg-card) 100%);
+    border-bottom: 3px solid var(--accent);
+    padding: 26px 30px;
+    margin: -35px -40px 30px -40px;
+    border-radius: 9px 9px 0 0;
+}
+
+.header h1 {
+    font-size: 20pt;
+    color: var(--text-main);
+    margin-bottom: 6px;
+    letter-spacing: 0.5px;
+}
+
+.header p {
+    font-size: 10.5pt;
+    color: var(--accent);
+    font-weight: 500;
+}
+
+h2 {
+    color: var(--accent);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 6px;
+    margin: 30px 0 14px 0;
+    font-size: 13.5pt;
+    page-break-after: avoid;
+}
+
+h3 {
+    color: var(--accent-alt);
+    font-size: 11pt;
+    margin: 18px 0 8px 0;
+    page-break-after: avoid;
+}
+
+p {
+    margin: 10px 0;
+    color: var(--text-main);
+}
+
+.concept-box, .troubleshoot-box, .incident-box, .tfe-note {
+    padding: 14px 18px;
+    margin: 18px 0;
+    border-radius: 6px;
+    border-left: 4px solid;
+    page-break-inside: avoid;
+}
+
+.concept-box {
+    background: rgba(125, 207, 255, 0.08);
+    border-color: var(--accent-sec);
+}
+.concept-box h4 {
+    color: var(--accent-sec);
+    margin-bottom: 6px;
+}
+
+.troubleshoot-box, .incident-box {
+    background: rgba(247, 118, 142, 0.08);
+    border-color: var(--alert);
+}
+.troubleshoot-box h4, .incident-box h4 {
+    color: var(--alert);
+    margin-bottom: 6px;
+}
+
+.tfe-note {
+    background: rgba(187, 154, 247, 0.08);
+    border-color: var(--accent-alt);
+}
+.tfe-note strong {
+    color: var(--accent-alt);
+}
+
+pre {
+    background-color: var(--code-bg);
+    color: var(--text-main);
+    padding: 14px 16px;
+    border-radius: 6px;
+    font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+    font-size: 9pt;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent-alt);
+    overflow-x: auto;
+    margin: 12px 0;
+}
+
+code {
+    background: var(--bg-card-alt);
+    color: var(--accent-sec);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: monospace;
+    font-size: 9pt;
+}
+
+pre code {
+    background: transparent;
+    color: inherit;
+    padding: 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0;
+    font-size: 9.5pt;
+}
+
+th, td {
+    border: 1px solid var(--border);
+    padding: 9px 12px;
+    text-align: left;
+}
+
+th {
+    background-color: var(--bg-card-alt);
+    color: var(--accent);
+    font-weight: 600;
+}
+
+tr:nth-child(even) {
+    background-color: rgba(255, 255, 255, 0.02);
+}
+
+ul {
+    padding-left: 20px;
+    margin: 10px 0;
+}
+
+li {
+    margin-bottom: 6px;
+    color: var(--text-main);
+}
+
+/* ============================================================
+   STYLES DU PORTAIL (index.html via body.portal)
+   ============================================================ */
+body.portal {
+    padding: 0;
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+    background-color: var(--bg-page);
+}
+
+body.portal nav {
+    width: 350px;
+    background-color: var(--bg-card);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+body.portal .nav-header {
+    padding: 18px 16px;
+    background-color: var(--bg-card-alt);
+    border-bottom: 1px solid var(--border);
+}
+
+body.portal .nav-header h2 {
+    font-size: 13pt;
+    color: var(--text-main);
+    margin: 0 0 4px 0;
+    border: none;
+    padding: 0;
+}
+
+body.portal .nav-header p {
+    font-size: 8.5pt;
+    color: var(--text-subtle);
+    margin: 0 0 12px 0;
+}
+
+/* Footer du menu pour le thème en bas */
+body.portal .nav-footer {
+    padding: 14px 16px;
+    background-color: var(--bg-card-alt);
+    border-top: 1px solid var(--border);
+    margin-top: auto; /* Pousse le bloc tout en bas */
+}
+
+/* Sélecteur de Thème */
+.theme-selector-box {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.theme-selector-box label {
+    font-size: 7.5pt;
+    color: var(--text-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.theme-selector-box select {
+    width: 100%;
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    border: 1px solid var(--border);
+    padding: 6px 10px;
+    font-size: 8.5pt;
+    border-radius: 6px;
+    outline: none;
+    cursor: pointer;
+    transition: border-color 0.2s;
+}
+
+.theme-selector-box select:focus {
+    border-color: var(--accent);
+}
+
+/* Barre de recherche */
+body.portal .search-box {
+    padding: 12px 14px;
+    background-color: var(--bg-card);
+    border-bottom: 1px solid var(--border);
+}
+
+body.portal .search-box input {
+    width: 100%;
+    padding: 8px 12px;
+    background-color: var(--bg-page);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text-main);
+    font-size: 9pt;
+    outline: none;
+    transition: all 0.2s;
+}
+
+body.portal .search-box input:focus {
+    border-color: var(--accent);
+}
+
+body.portal .search-box input::placeholder {
+    color: var(--text-muted);
+}
+
+body.portal ul.menu {
+    list-style: none;
+    padding: 12px;
+    overflow-y: auto;
+    flex: 1;
+    margin: 0;
+}
+
+body.portal ul.menu li {
+    margin-bottom: 6px;
+}
+
+body.portal ul.menu a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px;
+    color: var(--text-subtle);
+    text-decoration: none;
+    font-size: 9.5pt;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    transition: all 0.2s;
+}
+
+body.portal ul.menu a:hover {
+    background-color: var(--bg-card-alt);
+    color: var(--text-main);
+    border-color: var(--border);
+}
+
+body.portal ul.menu a.active {
+    background-color: rgba(255, 255, 255, 0.05);
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+body.portal .badge-day {
+    background: var(--bg-card-alt);
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-size: 7.5pt;
+    color: var(--text-subtle);
+    border: 1px solid var(--border);
+}
+
+body.portal ul.menu a.active .badge-day {
+    background: var(--accent);
+    color: var(--bg-page);
+    font-weight: bold;
+    border-color: var(--accent);
+}
+
+body.portal .no-results {
+    padding: 20px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 9pt;
+    display: none;
+}
+
+body.portal main {
+    flex: 1;
+    height: 100%;
+    background-color: var(--bg-page);
+}
+
+body.portal iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.maintitle{
+    position: relative;
+}
+
+.maintitle::before{
+    content: "";
+  position: absolute;
+  top: 100%;
+  width: 84%;
+  left: 0;
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(111.3deg, var(--accent) 9.6%, var(--accent-alt) 93.6%);
+}
+
+/* ============================================================
+   STYLES DE L'ACCORDÉON DU MENU
+   ============================================================ */
+
+.alcove-group {
+    margin-bottom: 6px;
+}
+
+.alcove-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px;
+    background-color: var(--bg-card-alt);
+    color: var(--text-main);
+    font-size: 9.5pt;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    transition: background-color 0.2s;
+}
+
+.alcove-header:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.alcove-header .toggle-icon {
+    font-size: 8pt;
+    transition: transform 0.3s ease;
+}
+
+.alcove-header.open .toggle-icon {
+    transform: rotate(180deg);
+}
+
+.alcove-content {
+    list-style: none;
+    padding-left: 0;
+    margin-left: 22px; /* Aligne la bordure avec le texte de l'alcôve */
+    margin-top: 4px;
+    border-left: 1px solid var(--border); /* Ligne verticale directrice discrète */
+    display: none; /* Caché par défaut */
+}
+
+.alcove-content.open {
+    display: block; /* Affiché quand on clique */
+}
+
+.alcove-content li {
+    margin-bottom: 2px;
+    position: relative;
+}
+
+/* Petite branche horizontale reliant la ligne verticale à la scène */
+.alcove-content li::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 14px;
+    height: 1px;
+    background-color: var(--border);
+}
+
+/* Masque la ligne verticale après le dernier élément pour un fini impeccable */
+.alcove-content li:last-child::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: -2px;
+    bottom: -10px; /* Descend assez bas pour masquer le reste de la bordure */
+    width: 4px;
+    background-color: var(--bg-card); /* Utilise la couleur de fond du menu */
+}
+
+/* Ajustement du lien (scène) pour l'indentation */
+body.portal ul.menu .alcove-content a {
+    margin-left: 14px; /* Repousse le texte après la branche */
+    padding: 8px 12px;
+    font-size: 9pt;
+}
+
+/* ============================================================
+   STYLES DES SCÈNES ROLEPLAY (Alcôves)
+   ============================================================ */
+
+/* Header de scène */
+.scene-header { text-align: center; margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border); }
+.scene-header h1 { font-size: 1.8rem; margin-bottom: 0.2rem; color: var(--text-main); }
+.scene-badge { display: inline-block; background: var(--c-joueur, var(--accent)); color: var(--bg-page); font-weight: bold; padding: 3px 10px; border-radius: 12px; font-size: 0.8rem; margin-bottom: 10px; }
+
+/* Accroche / Contexte */
+.contexte-box { background: var(--bg-card-alt); border-left: 4px solid var(--c-joueur, var(--accent)); padding: 1rem 1.5rem; border-radius: 0 8px 8px 0; margin-bottom: 2rem; font-style: italic; font-size: 0.95rem; color: var(--text-subtle); }
+
+/* Cartes Personnages */
+.characters { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem; align-items: flex-start; }
+.char-card { flex: 1; min-width: 150px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 1rem; cursor: default; transition: background 0.3s; }
+.char-card:hover { background: var(--bg-card-alt); }
+.char-name { font-weight: bold; font-size: 1.1rem; margin-bottom: 0.2rem; }
+.char-meta { font-size: 0.8rem; color: var(--text-muted); }
+
+.char-relation { max-height: 0; overflow: hidden; opacity: 0; transition: max-height 0.3s ease, margin-top 0.3s ease, opacity 0.3s; font-size: 0.85rem; color: var(--text-subtle); }
+.char-card:hover .char-relation { max-height: 100px; opacity: 1; margin-top: 0.8rem; border-top: 1px dashed var(--border); padding-top: 0.8rem; }
+
+/* Attribution des couleurs aux bordures et noms */
+.card-p1 { border-top: 3px solid var(--c-perso1); } .card-p1 .char-name { color: var(--c-perso1); }
+.card-p2 { border-top: 3px solid var(--c-perso2); } .card-p2 .char-name { color: var(--c-perso2); }
+.card-joueur { border-top: 3px solid var(--c-joueur); } .card-joueur .char-name { color: var(--c-joueur); }
+
+/* Dialogues et Actions */
+.dialogue-flow { display: flex; flex-direction: column; gap: 1rem; }
+.narration { color: var(--text-subtle); font-style: italic; font-size: 0.95rem; margin: 0.5rem 0; line-height: 1.6; }
+
+.bubble { max-width: 80%; padding: 0.8rem 1.2rem; border-radius: 12px; line-height: 1.5; position: relative; color: var(--text-main); }
+.bubble .speaker { font-size: 0.75rem; text-transform: uppercase; font-weight: bold; margin-bottom: 0.3rem; opacity: 0.9; }
+
+.bubble.pnj { align-self: flex-start; background: var(--bg-card-alt); border-left: 3px solid; border-bottom-left-radius: 2px; }
+.bubble.pnj.p1 { border-color: var(--c-perso1); }
+.bubble.pnj.p1 .speaker { color: var(--c-perso1); }
+.bubble.pnj.p2 { border-color: var(--c-perso2); }
+.bubble.pnj.p2 .speaker { color: var(--c-perso2); }
+
+.bubble.joueur { align-self: flex-end; background: var(--bg-card-alt); border-right: 3px solid var(--c-joueur); border-bottom-right-radius: 2px; }
+.bubble.joueur .speaker { color: var(--c-joueur); }
+
+/* Action du Joueur (Morrigane) */
+.action-joueur { align-self: flex-end; max-width: 85%; font-size: 0.95rem; padding: 0.8rem 1rem; border: 1px dashed var(--c-joueur); border-radius: 8px; color: var(--text-main); background: var(--bg-card); }
+
+/* Pensées Intimes */
+.pensee-intime { margin-top: 1rem; padding: 1.2rem; background: var(--bg-card-alt); border-radius: 8px; border: 1px solid var(--border); position: relative; color: var(--text-subtle); }
+.pensee-intime::before { content: '💭 Pensée Intime'; display: block; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.5rem; color: var(--text-muted); }
+.pensee-intime .who { font-weight: bold; margin-bottom: 0.3rem; }
+.pensee-intime .p1 { color: var(--c-perso1); }
+.pensee-intime .p2 { color: var(--c-perso2); }
+.pensee-intime .joueur { color: var(--c-joueur); }
+
+/* Bloc IA caché */
+.ai-context { margin-top: 3rem; padding: 1rem; background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; font-family: monospace; font-size: 0.8rem; color: var(--text-muted); }
+.ai-context summary { cursor: pointer; font-weight: bold; color: var(--text-subtle); }
+
+/* ============================================================
+   CONTENEUR DES SCÈNES (Largeur restreinte)
+   ============================================================ */
+body.scene-page {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+}
+
+/* ==================== BOUTON GALERIE (MENU) ==================== */
+.gallery-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 11pt;
+    opacity: 0.6;
+    transition: all 0.2s;
+    margin-right: 8px;
+    padding: 2px;
+}
+.gallery-btn:hover {
+    opacity: 1;
+    transform: scale(1.15);
+}
+.header-right {
+    display: flex;
+    align-items: center;
+}
+
+/* ==================== LIGHTBOX (GALERIE) ==================== */
+.lightbox {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(5px);
+}
+.lightbox-content-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+}
+.lightbox-content-container img, 
+.lightbox-content-container video {
+    max-width: 90%;
+    max-height: 90vh;
+    border-radius: 8px;
+    box-shadow: 0 4px 30px rgba(0,0,0,0.6);
+}
+.lightbox-close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    color: #f1f1f1;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 10000;
+    transition: color 0.2s;
+}
+.lightbox-close:hover { color: var(--accent); }
+.lightbox-prev, .lightbox-next {
+    cursor: pointer;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: auto;
+    padding: 16px;
+    color: white;
+    font-weight: bold;
+    font-size: 30px;
+    transition: background-color 0.3s;
+    border-radius: 4px;
+    user-select: none;
+    z-index: 10000;
+}
+.lightbox-prev { left: 20px; }
+.lightbox-next { right: 20px; }
+.lightbox-prev:hover, .lightbox-next:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+.lightbox-counter {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: white;
+    font-size: 10pt;
+    background: rgba(0,0,0,0.5);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+/* ==================== AVATARS & DIALOGUES ==================== */
+.dialogue-row {
+    display: flex;
+    align-items: flex-top; /* Aligne l'avatar en bas de la bulle */
+    gap: 12px;
+    width: 100%;
+}
+
+.dialogue-row.joueur {
+    justify-content: flex-end; /* Pousse la bulle du joueur à droite */
+}
+
+.avatar {
+    width: 69px;
+    height: 69px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--border);
+    flex-shrink: 0;
+    background-color: var(--bg-card-alt);
+}
+
+/* Colore la bordure de l'avatar avec la couleur du personnage */
+.dialogue-row.p1 .avatar {
+    border-color: var(--c-perso1);
+}
+
+.dialogue-row.p2 .avatar {
+    border-color: var(--c-perso2);
+}
+
+/* Ajustement de la bulle quand elle est dans une rangée avec avatar */
+.dialogue-row .bubble {
+    margin: 0;
+}

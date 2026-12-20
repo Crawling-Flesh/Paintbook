@@ -1,0 +1,22 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Jeu</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="site.css"></head><body>
+<form id="login" hidden><h2>Connexion</h2><input name="email" type="email" placeholder="Email" required><input name="password" type="password" placeholder="Mot de passe" required><button>Entrer</button><p></p></form>
+<header><a href="index.html">← Synthèse</a><select id="themeSelect"></select></header><main id="m"></main><img id="pv">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="app.js"></script>
+<script>start(async()=>{
+const slug=new URLSearchParams(location.search).get("g"),m=document.getElementById("m"),pv=document.getElementById("pv");
+const{data:g}=await sb.from("games").select("*").eq("slug",slug).single();document.title=g.name;
+const boxes=(await sb.from("boxes").select("*, figurines(*)").eq("game_id",g.id).order("sort")).data;
+boxes.forEach(b=>b.figurines.sort((a,c)=>a.sort-c.sort));const urls={};
+const logo=await imgUrl(g.logo_path);
+function render(){const all=boxes.flatMap(b=>b.figurines),p=all.filter(f=>f.painted).length;
+ m.innerHTML=`<h1>${logo?`<img src="${logo}" height="48" style="vertical-align:middle"> `:""}${g.name}</h1><div class="tot"><div>Peintes <b>${p}</b> sur <b>${all.length}</b></div><div>Restantes <b>${all.length-p}</b></div></div>`+
+ boxes.map(b=>`<section class="box ${b.figurines.length&&b.figurines.every(f=>f.painted)?"done":""}"><h2>${b.name}</h2>`+b.figurines.map(f=>`<div class="fig ${f.painted?"on":""}" data-i="${f.id}"><input type="checkbox" ${f.painted?"checked":""}><span>${f.name}${f.quantity>1?` <span class="muted">×${f.quantity}</span>`:""}</span>${f.painted?`<input type="date" value="${f.painted_at||""}">`:"<span></span>"}</div>`).join("")+"</section>").join("")}
+render();const find=id=>boxes.flatMap(b=>b.figurines).find(f=>f.id==id);
+m.onchange=async e=>{const f=find(e.target.closest(".fig").dataset.i);
+ const patch=e.target.type=="date"?{painted_at:e.target.value||null}:{painted:e.target.checked};
+ const{data,error}=await sb.from("figurines").update(patch).eq("id",f.id).select().single();if(error)return alert(error.message);Object.assign(f,data);render()};
+m.onmouseover=async e=>{const r=e.target.closest(".fig");if(!r)return;const f=find(r.dataset.i);if(!f.image_path)return;
+ urls[f.id]??=await imgUrl(f.image_path);pv.src=urls[f.id];pv.style.display="block"};
+m.onmouseout=()=>pv.style.display="none";
+m.onmousemove=e=>{pv.style.left=Math.min(e.clientX+20,innerWidth-280)+"px";pv.style.top=Math.max(8,Math.min(e.clientY-100,innerHeight-300))+"px"}})</script></body></html>
