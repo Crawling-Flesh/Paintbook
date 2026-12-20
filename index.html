@@ -1,26 +1,24 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Figurines à peindre</title>
 <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="site.css"></head><body>
 <form id="login" hidden><h2>Connexion</h2><input name="email" type="email" placeholder="Email" required><input name="password" type="password" placeholder="Mot de passe" required><button>Entrer</button><p></p></form>
-<header><a href="index.html">🎨 Figurines à peindre</a><select id="themeSelect"></select></header>
+<header id="hd"></header>
 <main><div class="tot"><div>Total <b id="tp"></b> sur <b id="tt"></b></div><div>Jeux full peints <b id="fp"></b> sur <b id="ft"></b></div></div>
-<label><input type="checkbox" id="nomulti"> Retirer les multiples du tirage</label>
-<div class="grid" id="tiles" style="margin-top:.8rem"></div>
+<div class="pills" id="tiles"></div>
 <div class="draw"><div class="card" id="cf"><label><input type="checkbox" id="lf"> 🔒 Verrouiller</label><div id="of" class="muted">Aucun tirage</div><button id="bf">Tirer une figurine</button></div>
 <div class="card" id="cp"><label><input type="checkbox" id="lp"> 🔒 Verrouiller</label><div id="op" class="muted">Aucun tirage</div><button id="bp">Tirer une palette</button></div></div></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="app.js"></script>
 <script>start(async()=>{
 const [games,figs,pals]=await Promise.all([sb.from("games").select("*").order("sort").then(r=>r.data),
  fetchAll(()=>sb.from("figurines").select("id,name,image_path,is_multiple,painted,boxes(name,game_id)")),sb.from("palettes").select("image_path").then(r=>r.data)]);
-const sel=new Set(store.get("sel",[])),$=id=>document.getElementById(id);$("nomulti").checked=store.get("nomulti",false);
-$("nomulti").onchange=e=>store.set("nomulti",e.target.checked);
+const sel=new Set(store.get("sel",[])),$=id=>document.getElementById(id);let nomulti=store.get("nomulti",false);
 const st={};games.forEach(g=>st[g.id]={t:0,p:0});figs.forEach(f=>{const s=st[f.boxes.game_id];s.t++;if(f.painted)s.p++});
 const all=Object.values(st),full=games.filter(g=>g.counts_in_full);
 $("tp").textContent=all.reduce((a,s)=>a+s.p,0);$("tt").textContent=all.reduce((a,s)=>a+s.t,0);
 $("fp").textContent=full.filter(g=>st[g.id].t&&st[g.id].p==st[g.id].t).length;$("ft").textContent=full.length;
-$("tiles").innerHTML=games.map(g=>`<div class="tile ${g.counts_in_full&&st[g.id].t&&st[g.id].p==st[g.id].t?"full":""}" style="--c:${g.color}"><a href="jeu.html?g=${g.slug}"><b>${g.name}</b></a><span>${st[g.id].p} / ${st[g.id].t}</span><label><input type="checkbox" data-g="${g.id}" ${sel.has(g.id)?"checked":""}> dans le tirage</label></div>`).join("");
-$("tiles").onchange=e=>{const id=+e.target.dataset.g;e.target.checked?sel.add(id):sel.delete(id);store.set("sel",[...sel])};
+const render=()=>{$("tiles").innerHTML=`<button class="pill ${nomulti?"":"on"}" data-m>Inclure multiples</button>`+games.map(g=>{const s=st[g.id],full=s.t&&s.p==s.t;return `<button class="pill ${sel.has(g.id)?"on":""} ${full?"full":""}" style="--c:${g.color}" data-g="${g.id}">${full?"✦ ":""}${g.name} ${s.p}/${s.t}</button>`}).join("")};render();
+$("tiles").onclick=e=>{const b=e.target.closest(".pill");if(!b)return;if("m" in b.dataset){nomulti=!nomulti;store.set("nomulti",nomulti)}else{const id=+b.dataset.g;sel.has(id)?sel.delete(id):sel.add(id);store.set("sel",[...sel])}render()};
 const pick=a=>a[Math.floor(Math.random()*a.length)];
-$("bf").onclick=async()=>{if($("lf").checked)return;const pool=figs.filter(f=>!f.painted&&sel.has(f.boxes.game_id)&&!($("nomulti").checked&&f.is_multiple));
+$("bf").onclick=async()=>{if($("lf").checked)return;const pool=figs.filter(f=>!f.painted&&sel.has(f.boxes.game_id)&&!(nomulti&&f.is_multiple));
  if(!pool.length){$("of").textContent="Aucune figurine dans le pool";return}const f=pick(pool),u=await imgUrl(f.image_path),g=games.find(x=>x.id==f.boxes.game_id);
  $("of").innerHTML=`${u?`<img src="${u}">`:""}<h3>${f.name}</h3><div>${g.name} — ${f.boxes.name}</div><div class="muted">${pool.length} figurines dans la rotation</div>`};
 $("bp").onclick=async()=>{if($("lp").checked)return;const p=pick(pals),u=await imgUrl(p.image_path);$("op").innerHTML=`<img src="${u}">`}})</script></body></html>

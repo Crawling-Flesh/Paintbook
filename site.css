@@ -13,3 +13,16 @@ select,input,button{background:var(--bg-card-alt);color:var(--text-main);border:
 .fig.on{background:color-mix(in srgb,var(--accent-sec) 22%,transparent)}.fig input[type=date]{padding:.1rem .3rem}
 #pv{position:fixed;pointer-events:none;width:260px;border:2px solid var(--accent);border-radius:8px;background:var(--code-bg);display:none;z-index:9}
 #login{position:fixed;inset:0;background:var(--bg-page);display:flex;flex-direction:column;gap:.6rem;align-items:center;justify-content:center;z-index:99}#login[hidden]{display:none}
+
+header nav{display:flex;gap:.5rem;align-items:center}
+.dd{position:relative}.dd summary{list-style:none;cursor:pointer;padding:.35rem .7rem;border:1px solid var(--border);border-radius:6px;background:var(--bg-card-alt)}.dd summary::-webkit-details-marker{display:none}
+.dd>div{position:absolute;right:0;top:110%;z-index:20;min-width:220px;max-height:70vh;overflow:auto;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:.4rem;display:flex;flex-direction:column;gap:2px}
+.dd>div a,.dd>div button{text-align:left;border:0;background:none;color:var(--text-main);padding:.35rem .6rem;border-radius:5px;text-decoration:none;font-weight:400}
+.dd>div a{border-left:4px solid var(--c)}.dd>div a:hover,.dd>div button:hover,.dd a.cur{background:var(--bg-card-alt)}
+.pills{display:flex;flex-wrap:wrap;gap:.5rem;margin:.8rem 0}
+.pill{--c:var(--accent);padding:.4rem .9rem;border-radius:999px;border:1.5px solid var(--c);color:var(--c);background:color-mix(in srgb,var(--c) 8%,transparent);font-weight:600;opacity:.55;transition:.15s}
+.pill:hover{opacity:.85}.pill.on{opacity:1;background:var(--c);color:var(--bg-page)}
+.pill.full{opacity:1;position:relative;overflow:hidden;box-shadow:0 0 12px var(--c);animation:glow 2.5s ease-in-out infinite}
+.pill.full::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-100%);animation:shine 3.2s infinite}
+@keyframes shine{to{transform:translateX(100%)}}@keyframes glow{50%{box-shadow:0 0 22px var(--c)}}
+body.game h1,body.game .box h2,body.game .tot b{color:var(--accent)}body.game .box.done h2{color:var(--accent-sec)}body.game .box.done h2::after{content:" ✓"}

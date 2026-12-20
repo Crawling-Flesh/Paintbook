@@ -1,11 +1,11 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Jeu</title>
-<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="site.css"></head><body>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="site.css"></head><body class="game">
 <form id="login" hidden><h2>Connexion</h2><input name="email" type="email" placeholder="Email" required><input name="password" type="password" placeholder="Mot de passe" required><button>Entrer</button><p></p></form>
-<header><a href="index.html">← Synthèse</a><select id="themeSelect"></select></header><main id="m"></main><img id="pv">
+<header id="hd"></header><main id="m"></main><img id="pv">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="app.js"></script>
 <script>start(async()=>{
 const slug=new URLSearchParams(location.search).get("g"),m=document.getElementById("m"),pv=document.getElementById("pv");
-const{data:g}=await sb.from("games").select("*").eq("slug",slug).single();document.title=g.name;
+const{data:g}=await sb.from("games").select("*").eq("slug",slug).single();document.title=g.name;document.body.style.setProperty("--accent",g.color);
 const boxes=(await sb.from("boxes").select("*, figurines(*)").eq("game_id",g.id).order("sort")).data;
 boxes.forEach(b=>b.figurines.sort((a,c)=>a.sort-c.sort));const urls={};
 const logo=await imgUrl(g.logo_path);
