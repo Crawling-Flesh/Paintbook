@@ -32,3 +32,9 @@ body.game h1,body.game .box h2,body.game .tot b{color:var(--accent)}body.game .b
 .card{text-align:center}.lock{display:block;margin:0 auto .6rem;width:54px;height:81px;padding:0;border:0;background:transparent center/contain no-repeat;image-rendering:pixelated;cursor:pointer}
 .pill.full{cursor:default}
 .draw[hidden],.card[hidden]{display:none}
+.tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}.tabs button.on{background:var(--accent);color:var(--bg-page);border-color:var(--accent)}
+.row{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;padding:.3rem 0;border-bottom:1px solid var(--border)}.row>input:not([type]){flex:1;min-width:160px}
+.row input[type=number]{width:4.5rem}.row input[type=color]{width:2.6rem;height:2rem;padding:0}.ed-add{display:flex;gap:.5rem;margin:.6rem 0}.ed-add input:not([type]){flex:1}
+.up{cursor:pointer;display:inline-block;border:1px dashed var(--border);border-radius:6px;padding:.3rem .6rem}.up:hover{border-color:var(--accent)}.ok{outline:2px solid var(--accent-sec)}
+.ebox{margin:1.4rem 0;padding:.6rem;background:var(--bg-card);border:1px solid var(--border);border-radius:8px}
+.edl{text-decoration:none;padding:.35rem .6rem;border:1px solid var(--border);border-radius:6px;background:var(--bg-card-alt)}
