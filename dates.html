@@ -1,0 +1,16 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dates</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="site.css"></head><body>
+<form id="login" hidden><h2>Connexion</h2><input name="email" type="email" placeholder="Email" required><input name="password" type="password" placeholder="Mot de passe" required><button>Entrer</button><p></p></form>
+<header id="hd"></header>
+<main><h1>Figurines peintes par année</h1><div class="pills" id="yrs"></div><div class="tot"><div>Cette année-là <b id="n"></b> figurines</div></div><div id="list"></div></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="app.js"></script>
+<script>start(async()=>{
+const $=id=>document.getElementById(id),[rows,games]=await Promise.all([fetchAll(()=>sb.from("painted_by_year").select("year,painted_at,name,game")),sb.from("games").select("name,color").then(r=>r.data)]);
+const col=Object.fromEntries(games.map(g=>[g.name,g.color])),by={};rows.forEach(r=>(by[r.year??"Sans date"]??=[]).push(r));
+const years=Object.keys(by).sort((a,b)=>(b=="Sans date"?-1:+b)-(a=="Sans date"?-1:+a));
+let sel=store.get("yr",null);if(!by[sel])sel=years[0];
+const fmt=d=>d?new Date(d+"T00:00:00").toLocaleDateString("fr-FR",{day:"numeric",month:"long"}):"—";
+const render=()=>{$("yrs").innerHTML=years.map(y=>`<button class="pill ${y==sel?"on":""}" data-y="${y}">${y} <span style="opacity:.7">${by[y].length}</span></button>`).join("");
+ const l=by[sel]||[];$("n").textContent=l.length;
+ $("list").innerHTML=l.sort((a,b)=>(a.painted_at||"").localeCompare(b.painted_at||"")).map(r=>`<div class="drow" style="--c:${col[r.game]||"var(--accent)"}"><span class="muted">${fmt(r.painted_at)}</span><b>${r.name}</b><span class="muted">${r.game}</span></div>`).join("")||"<p class='muted'>Rien de peint cette année-là.</p>"};
+render();$("yrs").onclick=e=>{const b=e.target.closest(".pill");if(!b)return;sel=b.dataset.y;store.set("yr",sel);render()}})</script></body></html>

@@ -38,3 +38,5 @@ body.game h1,body.game .box h2,body.game .tot b{color:var(--accent)}body.game .b
 .up{cursor:pointer;display:inline-block;border:1px dashed var(--border);border-radius:6px;padding:.3rem .6rem}.up:hover{border-color:var(--accent)}.ok{outline:2px solid var(--accent-sec)}
 .ebox{margin:1.4rem 0;padding:.6rem;background:var(--bg-card);border:1px solid var(--border);border-radius:8px}
 .edl{text-decoration:none;padding:.35rem .6rem;border:1px solid var(--border);border-radius:6px;background:var(--bg-card-alt)}
+.drow{display:grid;grid-template-columns:9rem 1fr auto;gap:.8rem;align-items:center;padding:.4rem .8rem;margin:.25rem 0;background:var(--bg-card);border:1px solid var(--border);border-left:4px solid var(--c);border-radius:6px}
+@media(max-width:600px){.drow{grid-template-columns:1fr}}
